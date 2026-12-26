@@ -12,6 +12,8 @@ binomial(r,k) = (-1)^k * binomial(k-r-1,k)
 
 注意：　r < 0 の場合は、binomial(r,k) = binomial(r,r-k) は必ずしも成り立たない。
 
+（k < 0 なら binomial(r,k) = 0 とする従来の扱いでの話。たとえば binomial(-1,-1) = 0 ≠ binomial(-1,0) = 1。PARI 2.17 以降は Loeb の拡張により、整数 r ならつねに成り立つ。下の「注意」を参照）
+
 
 ```PARI
 -4 | 1 -4 10 -20
@@ -37,11 +39,13 @@ binomial(r,k) = (-1)^k * binomial(k-r-1,k)
 
 (-4)^n * binomial(1/2,n) = binomial(2*n,n) / (1-2n)
 
-binomial(-k,n-k) = (-1)^(n-k) * binomial(n-1,n-k)
+binomial(-k,n-k) = (-1)^(n-k) * binomial(n-1,n-k)　（n >= k >= 1）
 
 #### あまり見かけないもの
 
-binomial(-k,-n) = (-1)^(n-k) * binomial(n-1,k-1)
+binomial(-k,-n) = (-1)^(n-k) * binomial(n-1,k-1)　（n, k >= 1）
+
+PARI 2.17 以降の Loeb の拡張で成り立つ。k < 0 なら 0 とする従来の扱いでは、左辺はつねに 0。
 
 Cf. https://oeis.org/wiki/User:Peter_Luschny/ExtensionsOfTheBinomial
 

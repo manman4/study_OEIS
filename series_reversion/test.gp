@@ -68,7 +68,7 @@ for(s=1, 10, for(t=-10, 10, for(u=-20, 20, for(n=0, 20, if(a(n, s, t, u)!=b(n, s
 print1("done");
 
 
-\\ ( (1+x)^u / (1+x^s)^t )^n
+\\ ( (1+x)^u / (1-x^s)^t )^n
 \\ Cf. A370214
 
 a(n, s, t, u) = sum(k=0, n\s, binomial(t*n+k-1, k)*binomial(u*n, n-s*k)); 

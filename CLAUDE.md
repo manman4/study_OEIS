@@ -45,6 +45,7 @@ Files follow the pattern `NNNNNN_VV.ext` where `NNNNNN` is the zero-padded OEIS 
 - When verifying an alternative formula, keep both computations in the same file and print the equality check (e.g., `a(n) == b(n)`).
 - `Vec(f)` returns coefficients in **descending** order; use `Vecrev` or `polcoef` when you need a specific coefficient.
 - Set `default(realprecision, 1000)` when using trigonometric/exponential expressions that require high precision.
+- `binomial(n, k)` with negative `k` depends on the PARI version: recent versions (e.g. 2.17) use Loeb's extension, so `binomial(-2, -2) = 1`, not 0. For power-series coefficients ([x^j](1+x)^a = 0 for j < 0), keep the second argument nonnegative by restricting the summation range (e.g. `k=0, n\s` for `binomial(..., n-s*k)`), or use a helper such as `binom(n, k) = if(k<0, 0, binomial(n, k));`. Details: `basic/basic.md` (section 注意 under 負の二項係数).
 
 ## Ruby Style
 

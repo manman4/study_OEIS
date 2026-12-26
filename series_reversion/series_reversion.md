@@ -1,5 +1,7 @@
 # Series Reversion
 
+関連：[proof.md](proof.md)（このフォルダの test*.gp の公式の証明）
+
 ## Series_Reversion の計算について
 
 ラグランジュの反転公式より
